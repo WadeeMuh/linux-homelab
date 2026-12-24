@@ -1,0 +1,27 @@
+Environment & Secrets
+
+.env
+*.env
+!.env.example
+
+Keys & Certificates
+
+*.pem
+*.key
+*.pub
+authorized_keys
+
+Runtime Data & Backups
+
+data/
+backups/
+world/
+*.tar.gz
+*.zip
+*.sqlite
+*.db
+
+OS & Editor Artifacts
+
+.DS_Store
+.vscode/
