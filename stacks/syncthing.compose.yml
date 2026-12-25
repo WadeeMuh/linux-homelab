@@ -1,0 +1,17 @@
+services:
+syncthing:
+image: lscr.io/linuxserver/syncthing:latest
+container_name: syncthing
+hostname: wadeemuh-backup
+restart: unless-stopped
+environment:
+- PUID=${PUID}
+- PGID=${PGID}
+- TZ=${TZ}
+volumes:
+- ${DATA_DIR}/syncthing/config:/config
+- ${BACKUP_DIR}/windows-profile:/var/syncthing/backup
+ports:
+- "${TAILSCALE_SERVER_IP}:8384:8384"
+- "${TAILSCALE_SERVER_IP}:22000:22000/tcp"
+- "${TAILSCALE_SERVER_IP}:22000:22000/udp"
