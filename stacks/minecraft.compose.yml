@@ -1,18 +1,18 @@
 services:
-minecraft:
-image: itzg/minecraft-server:latest
-container_name: minecraft-server
-restart: unless-stopped
-tty: true
-stdin_open: true
-ports:
-- "${TAILSCALE_SERVER_IP}:25565:25565"
-environment:
-EULA: "TRUE"
-TYPE: "PAPER"
-VERSION: "${MC_VERSION}"
-MEMORY: "${MC_MEMORY}"
-ONLINE_MODE: "TRUE"
-VIEW_DISTANCE: "8"
-volumes:
-- ${DATA_DIR}/minecraft:/data
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft-server
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    ports:
+      - "${TAILSCALE_SERVER_IP}:25565:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: "PAPER"
+      VERSION: "${MC_VERSION}"
+      MEMORY: "${MC_MEMORY}"
+      ONLINE_MODE: "TRUE"
+      VIEW_DISTANCE: "8"
+    volumes:
+      - ${DATA_DIR}/minecraft:/data
